@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
-    "@tanstack/react-query": "^5.108.3",
+    "@tanstack/react-query": "^5.108.4",
     "dotenv": "^17.4.2",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
@@ -23,17 +23,17 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@serwist/turbopack": "^9.5.15",
+    "@serwist/turbopack": "^9.6.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^25.9.9",
-    "@types/react": "^19.3.0",
+    "@types/node": "^25.9.12",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.27.7",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.7.4",
-    "serwist": "^9.5.15",
+    "serwist": "^9.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
