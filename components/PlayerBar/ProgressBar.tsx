@@ -1,13 +1,14 @@
 "use client"
 
 import { PropsWithChildren } from "react"
+import DownloadButton from "../DownloadButton"
 import { usePlayer } from "../PlayerContext"
 import Controls from "./Controls"
 import { formatTime } from "./Player"
 import VolumeBar from "./VolumeBar"
 
 function TitleRow({ children }: PropsWithChildren) {
-  const { isLive } = usePlayer()
+  const { isLive, src, title } = usePlayer()
 
   return (
     <div className="flex min-w-0 items-center gap-3 sm:gap-4">
@@ -15,6 +16,13 @@ function TitleRow({ children }: PropsWithChildren) {
         <Controls liveOnly={isLive} />
       </div>
       <div className="min-w-0 flex-1">{children}</div>
+      {!isLive && src && (
+        <DownloadButton
+          fileUrl={src}
+          title={title}
+          className="size-9 p-2 sm:size-7 sm:p-1"
+        />
+      )}
       {!isLive && (
         <div className="flex shrink-0 items-center sm:hidden">
           <Controls />
