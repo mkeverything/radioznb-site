@@ -1,5 +1,3 @@
-import { Program, Recording } from "@/db/types"
-
 /** Public bucket with the recordings (no trailing slash). */
 export const ARCHIVE_ORIGIN =
   "https://s3.eu-central-003.backblazeb2.com/radioznb-archive"
@@ -16,16 +14,11 @@ export function getDownloadUrl(fileUrl: string): string {
     : fileUrl
 }
 
-export function getDownloadName(
-  recording: Recording,
-  program?: Program | null,
-): string {
-  const name = [program?.name, recording.episodeTitle]
-    .filter(Boolean)
-    .join(" – ")
+export function getDownloadName(title: string, fileUrl: string): string {
+  const name = title
     .replace(/[\\/:*?"<>|]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-  const extension = recording.fileUrl.match(/\.\w+$/)?.[0] ?? ".mp3"
+  const extension = fileUrl.match(/\.\w+$/)?.[0] ?? ".mp3"
   return `${name}${extension}`
 }
