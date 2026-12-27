@@ -20,7 +20,7 @@ import {
   UserInsert,
 } from "@/db/types"
 
-import { and, desc, eq, gte, lte } from "drizzle-orm"
+import { and, asc, desc, eq, gte, lte } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 
 // ============================================================================
@@ -537,7 +537,12 @@ export async function getPublishedRecordingsByProgramId(programId: string) {
       ),
     )
     .leftJoin(programs, eq(recordings.programId, programs.id))
-    .orderBy(desc(recordings.createdAt))
+    // Newest first, but episodes aired on the same day go in broadcast order.
+    .orderBy(
+      desc(recordings.releaseDate),
+      asc(recordings.episodeNumber),
+      desc(recordings.createdAt),
+    )
 }
 
 export async function getRecordingsByStatus(status: "published" | "hidden") {
